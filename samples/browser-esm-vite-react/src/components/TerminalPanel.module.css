@@ -1,0 +1,282 @@
+.terminalContainer {
+	display: flex;
+	flex-direction: column;
+	background-color: #181818;
+	border-top: 1px solid #2d2d2d;
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+}
+
+.terminalHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 30px;
+	background-color: #1f1f20;
+	padding: 0 12px;
+	border-bottom: 1px solid #2d2d2d;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.8px;
+	color: #bbbbbb;
+	user-select: none;
+}
+
+.titleSection {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tabSwitchGroup {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.panelTabBtn {
+	position: relative;
+	overflow: hidden;
+	background: transparent;
+	border: none;
+	color: #8c8c8c;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.7px;
+	padding: 4px 8px;
+	border-radius: 3px;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.panelTabBtn:hover {
+	color: #ffffff;
+	background-color: #2d2d30;
+}
+
+.panelTabActive {
+	color: #ffffff;
+	background-color: #2d2d30;
+	border-bottom: 2px solid #007acc;
+}
+
+.reviewBtnWrapper {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Shine sweep across the Review button after a run */
+.shineActive::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -120%;
+	width: 75%;
+	height: 100%;
+	background: linear-gradient(
+		110deg,
+		transparent 0%,
+		rgba(255, 255, 255, 0.08) 35%,
+		rgba(168, 85, 247, 0.55) 50%,
+		rgba(255, 255, 255, 0.08) 65%,
+		transparent 100%
+	);
+	animation: shineSweep 1.8s ease-in-out;
+	pointer-events: none;
+}
+
+@keyframes shineSweep {
+	0% {
+		left: -120%;
+	}
+	100% {
+		left: 160%;
+	}
+}
+
+/* 2-second Review popup badge */
+.reviewPopup {
+	position: absolute;
+	top: -26px;
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: #6d28d9;
+	color: #ffffff;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.3px;
+	padding: 2px 7px;
+	border-radius: 3px;
+	white-space: nowrap;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+	z-index: 40;
+	pointer-events: none;
+	animation: popFade 0.2s ease-out;
+}
+
+@keyframes popFade {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 4px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+}
+
+.diagnoseErrorPill {
+	position: absolute;
+	right: 16px;
+	bottom: 12px;
+	z-index: 25;
+	background-color: #7f1d1d;
+	border: 1px solid #ef4444;
+	color: #fecaca;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 4px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+	transition: background-color 0.15s ease;
+}
+
+.diagnoseErrorPill:hover {
+	background-color: #991b1b;
+	color: #ffffff;
+}
+
+.reviewPanel {
+	flex: 1;
+	overflow-y: auto;
+	padding: 12px 16px;
+	background-color: #181818;
+	color: #cccccc;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size: 12.5px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.reviewMetricsRow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.metricCard {
+	background-color: #202022;
+	border: 1px solid #303033;
+	border-radius: 4px;
+	padding: 6px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.metricLabel {
+	font-size: 10px;
+	text-transform: uppercase;
+	color: #888888;
+	letter-spacing: 0.6px;
+}
+
+.metricValue {
+	font-size: 14px;
+	font-weight: 600;
+	color: #ffffff;
+	font-family: 'Consolas', monospace;
+}
+
+.reviewSummary {
+	background-color: #1f1f21;
+	border-left: 3px solid #8b5cf6;
+	padding: 8px 12px;
+	border-radius: 0 4px 4px 0;
+	line-height: 1.45;
+	color: #e2e2e2;
+}
+
+.reviewSectionTitle {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: #9cdcfe;
+	margin-bottom: 4px;
+}
+
+.suggestionList {
+	margin: 0;
+	padding-left: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	color: #cccccc;
+	line-height: 1.4;
+}
+
+.findingItem {
+	background-color: #202022;
+	border: 1px solid #303033;
+	border-radius: 4px;
+	padding: 8px 10px;
+	cursor: pointer;
+	transition: border-color 0.15s ease;
+}
+
+.findingItem:hover {
+	border-color: #007acc;
+}
+
+.findingHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 600;
+	font-size: 12px;
+	margin-bottom: 3px;
+}
+
+.findingLine {
+	font-size: 11px;
+	color: #9cdcfe;
+	font-family: monospace;
+}
+
+.emptyReview {
+	color: #777777;
+	font-size: 12px;
+	padding: 16px 0;
+}
+
+.terminalIcon {
+	font-size: 12px;
+	color: #4ec9b0;
+}
+
+.terminalTitle {
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.statusBadge {
+	font-size: 10px;
+	margin-left: 8px;
+	font-weight: 500;
+}
+
+.terminalBody {
+	flex: 1;
+	overflow: hidden;
+	padding: 4px 8px;
+	background-color: #181818;
+	user-select: text;
+}

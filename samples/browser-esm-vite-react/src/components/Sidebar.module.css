@@ -1,0 +1,189 @@
+.sidebar {
+	width: 260px;
+	height: 100%;
+	background-color: #252526;
+	color: #cccccc;
+	display: flex;
+	flex-direction: column;
+	border-right: 1px solid #1e1e1e;
+	user-select: none;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	position: relative;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 12px;
+	font-weight: 600;
+	font-size: 11px;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+	color: #bbbbbb;
+	border-bottom: 1px solid #1e1e1e;
+}
+
+.projectTitleBar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #ffffff;
+	background-color: #2a2d2e;
+	border-bottom: 1px solid #1e1e1e;
+}
+
+.projectBadge {
+	font-size: 9px;
+	font-weight: normal;
+	background-color: #0e639c;
+	color: #ffffff;
+	padding: 1px 5px;
+	border-radius: 3px;
+	text-transform: uppercase;
+}
+
+.toolbarActions {
+	display: flex;
+	padding: 6px 10px;
+	gap: 6px;
+	background-color: #202021;
+	border-bottom: 1px solid #1e1e1e;
+	flex-wrap: wrap;
+}
+
+.toolbarButton {
+	background-color: #333333;
+	border: 1px solid #3c3c3c;
+	color: #cccccc;
+	font-size: 11px;
+	padding: 3px 8px;
+	border-radius: 3px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.toolbarButton:hover {
+	background-color: #444444;
+	color: #ffffff;
+}
+
+.headerActions {
+	display: flex;
+	gap: 4px;
+}
+
+.iconButton {
+	background: transparent;
+	border: none;
+	color: #cccccc;
+	cursor: pointer;
+	padding: 3px 6px;
+	border-radius: 3px;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.iconButton:hover {
+	background-color: #37373d;
+	color: #ffffff;
+}
+
+.treeContainer {
+	flex: 1;
+	overflow-y: auto;
+	padding-top: 6px;
+	padding-bottom: 24px;
+}
+
+.treeContainer.dragOverRoot {
+	background-color: rgba(9, 71, 113, 0.15);
+	outline: 2px dashed #007acc;
+	outline-offset: -2px;
+}
+
+.treeItem {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 10px;
+	cursor: pointer;
+	transition: background-color 0.1s;
+	position: relative;
+}
+
+.treeItem:hover {
+	background-color: #2a2d2e;
+}
+
+.treeItem.active {
+	background-color: #37373d;
+	color: #ffffff;
+}
+
+.treeItem.selected {
+	background-color: #09477144;
+}
+
+.treeItem.dragOver {
+	background-color: #094771 !important;
+	outline: 1px solid #007acc;
+}
+
+.treeItem.dragging {
+	opacity: 0.4;
+}
+
+.treeItemContent {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.deleteButton {
+	background: transparent;
+	border: none;
+	color: #858585;
+	font-size: 14px;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.15s, color 0.15s;
+	padding: 0 4px;
+}
+
+.treeItem:hover .deleteButton {
+	opacity: 1;
+}
+
+.deleteButton:hover {
+	color: #f48771;
+}
+
+.inputBox {
+	background-color: #3c3c3c;
+	border: 1px solid #007fd4;
+	color: #ffffff;
+	font-size: 12px;
+	padding: 2px 6px;
+	border-radius: 2px;
+	width: calc(100% - 30px);
+	outline: none;
+}
+
+.inlineInputRow {
+	display: flex;
+	align-items: center;
+	padding: 3px 10px;
+}

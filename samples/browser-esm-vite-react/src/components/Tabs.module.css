@@ -1,0 +1,178 @@
+.tabsContainer {
+	display: flex;
+	background-color: #252526;
+	height: 35px;
+	border-bottom: 1px solid #1e1e1e;
+	user-select: none;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.tabsList {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	flex: 1;
+}
+
+.tabsList::-webkit-scrollbar {
+	display: none;
+}
+
+.toggleSidebarBtn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	border: none;
+	color: #969696;
+	padding: 0 10px;
+	height: 100%;
+	cursor: pointer;
+	border-right: 1px solid #1e1e1e;
+	font-size: 14px;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.toggleSidebarBtn:hover {
+	background-color: #37373d;
+	color: #ffffff;
+}
+
+.tab {
+	display: flex;
+	align-items: center;
+	padding: 0 10px 0 12px;
+	height: 100%;
+	background-color: #2d2d2d;
+	color: #969696;
+	cursor: pointer;
+	border-right: 1px solid #1e1e1e;
+	font-size: 13px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	white-space: nowrap;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.tab:hover {
+	background-color: #2a2d2e;
+	color: #cccccc;
+}
+
+.tab.active {
+	background-color: #1e1e1e;
+	color: #ffffff;
+	border-top: 2px solid #007acc;
+}
+
+.tabTitle {
+	display: flex;
+	align-items: center;
+	margin-right: 8px;
+}
+
+.closeButton {
+	background: transparent;
+	border: none;
+	color: #858585;
+	font-size: 14px;
+	border-radius: 3px;
+	cursor: pointer;
+	width: 18px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+}
+
+.closeButton:hover {
+	background-color: #37373d;
+	color: #ffffff;
+}
+
+.dirtyDot {
+	width: 8px;
+	height: 8px;
+	background-color: #ffffff;
+	border-radius: 50%;
+	display: inline-block;
+	transition: opacity 0.15s;
+}
+
+.closeButton:hover .dirtyDot {
+	display: none;
+}
+
+.closeIconHover {
+	display: none;
+}
+
+.closeButton:hover .closeIconHover {
+	display: inline-block;
+}
+
+.tabsActions {
+	display: flex;
+	align-items: center;
+	padding-right: 10px;
+	padding-left: 6px;
+	gap: 6px;
+}
+
+.runButton {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	background-color: #238636;
+	color: #ffffff;
+	border: none;
+	padding: 4px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s, transform 0.05s;
+}
+
+.runButton:hover {
+	background-color: #2ea043;
+}
+
+.runButton:active {
+	transform: scale(0.97);
+}
+
+.runIcon {
+	font-size: 10px;
+}
+
+.aiButton {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	background: linear-gradient(135deg, #7c3aed, #4f46e5);
+	color: #ffffff;
+	border: none;
+	padding: 4px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: opacity 0.15s, transform 0.05s;
+}
+
+.aiButton:hover {
+	opacity: 0.9;
+}
+
+.aiButton:active {
+	transform: scale(0.97);
+}
+
+.aiButton.active {
+	outline: 2px solid #a855f7;
+}

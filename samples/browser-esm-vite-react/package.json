@@ -1,20 +1,39 @@
 {
 	"name": "browser-esm-vite-react",
+	"main": "electron/main.cjs",
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc && vite build",
 		"serve": "vite preview",
-		"simpleserver": "node ../node_modules/yaserver/bin/yaserver --root ./dist --port 9999"
+		"simpleserver": "node ../node_modules/yaserver/bin/yaserver --root ./dist --port 9999",
+		"electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+		"electron:build": "npm.cmd run build && electron-builder"
 	},
-	"dependencies": {},
+	"dependencies": {
+		"@langchain/classic": "^1.0.62",
+		"@langchain/core": "^1.5.1",
+		"@langchain/google-genai": "^2.3.7",
+		"@langchain/textsplitters": "^1.0.2",
+		"@types/jszip": "^3.4.0",
+		"jszip": "^3.10.2",
+		"node-pty": "^1.1.0",
+		"ws": "^8.23.0",
+		"xterm": "^5.3.0",
+		"xterm-addon-fit": "^0.8.0"
+	},
 	"devDependencies": {
+		"@types/react": "^17.0.39",
+		"@types/react-dom": "^17.0.11",
+		"@types/ws": "^8.18.2",
+		"@vitejs/plugin-react": "^1.1.4",
+		"concurrently": "^10.1.0",
+		"electron": "^45.7.0",
+		"electron-builder": "^26.18.0",
 		"monaco-editor": "^0.32.0",
 		"react": "^17.0.2",
 		"react-dom": "^17.0.2",
-		"@types/react": "^17.0.39",
-		"@types/react-dom": "^17.0.11",
-		"@vitejs/plugin-react": "^1.1.4",
 		"typescript": "^5.4.5",
-		"vite": "^8.1.6"
+		"vite": "^8.1.6",
+		"wait-on": "^9.5.1"
 	}
 }

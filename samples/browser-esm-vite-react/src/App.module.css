@@ -1,0 +1,104 @@
+.appContainer {
+	display: flex;
+	flex-direction: column;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	background-color: #1e1e1e;
+}
+
+.storageErrorBanner {
+	background-color: #5a1d1d;
+	color: #ffffff;
+	padding: 6px 14px;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-bottom: 1px solid #7c2b2b;
+	z-index: 500;
+}
+
+.dismissBtn {
+	background: none;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	color: #ffffff;
+	border-radius: 3px;
+	padding: 2px 8px;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+.dismissBtn:hover {
+	background-color: rgba(255, 255, 255, 0.15);
+}
+
+.workbench {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	overflow: visible;
+	position: relative;
+}
+
+.resizer {
+	width: 4px;
+	height: 100%;
+	background-color: transparent;
+	cursor: col-resize;
+	user-select: none;
+	z-index: 50;
+	transition: background-color 0.15s;
+}
+
+.resizer:hover,
+.resizer.isResizing {
+	background-color: #007acc;
+}
+
+.aiResizer {
+	width: 4px;
+	height: 100%;
+	background-color: transparent;
+	cursor: col-resize;
+	user-select: none;
+	z-index: 50;
+	transition: background-color 0.15s;
+}
+
+.aiResizer:hover,
+.aiResizer.isResizing {
+	background-color: #8b5cf6;
+}
+
+.terminalResizer {
+	height: 4px;
+	width: 100%;
+	background-color: transparent;
+	cursor: row-resize;
+	user-select: none;
+	z-index: 50;
+	transition: background-color 0.15s;
+}
+
+.terminalResizer:hover,
+.terminalResizer.isResizing {
+	background-color: #007acc;
+}
+
+.mainArea {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	height: 100%;
+	overflow: hidden;
+	position: relative;
+}
+
+.editorSection {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	position: relative;
+}

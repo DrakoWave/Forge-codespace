@@ -3,7 +3,107 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>browser-esm-vite-react</title>
+		<title>Forge</title>
+		<style>
+			html,
+			body,
+			#root {
+				margin: 0;
+				padding: 0;
+				height: 100%;
+				background-color: #1e1e1e;
+				color: #cccccc;
+			}
+
+			/* Dark, sharp, hover-only scrollbars across the IDE */
+			* {
+				scrollbar-width: thin;
+				scrollbar-color: transparent transparent;
+			}
+
+			*:hover {
+				scrollbar-color: #3e3e42 #1e1e1e;
+			}
+
+			*::-webkit-scrollbar {
+				width: 8px;
+				height: 8px;
+			}
+
+			*::-webkit-scrollbar-track {
+				background: transparent;
+			}
+
+			*::-webkit-scrollbar-thumb {
+				background: transparent;
+				border-radius: 0;
+			}
+
+			*:hover::-webkit-scrollbar-thumb {
+				background: #3e3e42;
+			}
+
+			*:hover::-webkit-scrollbar-thumb:hover {
+				background: #525257;
+			}
+
+			*::-webkit-scrollbar-corner {
+				background: #1e1e1e;
+			}
+
+			/* Monaco Editor sharp, hover-only dark scrollbar */
+			.monaco-editor .scrollbar .slider {
+				border-radius: 0 !important;
+				opacity: 0;
+				transition: opacity 0.15s ease;
+			}
+
+			.monaco-editor:hover .scrollbar .slider {
+				opacity: 1;
+				background: rgba(82, 82, 87, 0.65) !important;
+			}
+
+			.monaco-editor .scrollbar .slider:hover,
+			.monaco-editor .scrollbar .slider.active {
+				background: rgba(110, 110, 116, 0.85) !important;
+			}
+		</style>
+		<script>
+			window.addEventListener('error', function (event) {
+				console.error('Global Error:', event.error);
+				var root = document.getElementById('root');
+				if (root) {
+					root.innerHTML =
+						'<div style="color:#ff6b6b;background:#1e1e1e;padding:24px;font-family:monospace;white-space:pre-wrap;height:100vh;">' +
+						'<h2>Application Runtime Error:</h2>' +
+						'<b>' +
+						(event.message || 'Unknown error') +
+						'</b>\n\nat ' +
+						(event.filename || '') +
+						':' +
+						(event.lineno || '') +
+						':' +
+						(event.colno || '') +
+						'\n\n' +
+						(event.error && event.error.stack ? event.error.stack : '') +
+						'</div>';
+				}
+			});
+			window.addEventListener('unhandledrejection', function (event) {
+				console.error('Unhandled Rejection:', event.reason);
+				var root = document.getElementById('root');
+				if (root) {
+					root.innerHTML =
+						'<div style="color:#f59e0b;background:#1e1e1e;padding:24px;font-family:monospace;white-space:pre-wrap;height:100vh;">' +
+						'<h2>Unhandled Promise Rejection:</h2>' +
+						'<b>' +
+						(event.reason ? event.reason.message || event.reason : 'Unknown') +
+						'</b>\n\n' +
+						(event.reason && event.reason.stack ? event.reason.stack : '') +
+						'</div>';
+				}
+			});
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>

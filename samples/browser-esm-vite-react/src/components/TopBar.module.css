@@ -1,0 +1,254 @@
+.topBar {
+	height: 32px;
+	background-color: #1e1e1e;
+	border-bottom: 1px solid #2d2d2d;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 10px;
+	user-select: none;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size: 12px;
+	color: #cccccc;
+	position: relative;
+	z-index: 200;
+}
+
+.leftSection {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+	color: #ffffff;
+	margin-right: 12px;
+	font-size: 12px;
+}
+
+.brandIcon {
+	color: #007acc;
+	font-size: 14px;
+}
+
+.menuItemContainer {
+	position: relative;
+}
+
+.menuButton {
+	background: transparent;
+	border: none;
+	color: #cccccc;
+	padding: 4px 8px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 12px;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.menuButton:hover,
+.menuButton.active {
+	background-color: #37373d;
+	color: #ffffff;
+}
+
+.dropdownMenu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	margin-top: 4px;
+	background-color: #252526;
+	border: 1px solid #3c3c3c;
+	border-radius: 5px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+	min-width: 200px;
+	padding: 4px 0;
+	z-index: 1000;
+	animation: fadeIn 0.1s ease-out;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.dropdownItem {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 12px;
+	cursor: pointer;
+	font-size: 12px;
+	color: #cccccc;
+	transition: background-color 0.1s, color 0.1s;
+}
+
+.dropdownItem:hover {
+	background-color: #094771;
+	color: #ffffff;
+}
+
+.itemLeft {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.separator {
+	height: 1px;
+	background-color: #333333;
+	margin: 4px 0;
+}
+
+.centerSection {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.autosaveToggle {
+	font-size: 10px;
+	padding: 2px 8px;
+	border-radius: 3px;
+	cursor: pointer;
+	font-weight: 500;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.autosaveOn {
+	color: #4ec9b0;
+	background-color: rgba(78, 201, 176, 0.14);
+	border: 1px solid rgba(78, 201, 176, 0.35);
+}
+
+.autosaveOn:hover {
+	background-color: rgba(78, 201, 176, 0.24);
+}
+
+.autosaveOff {
+	color: #9e9e9e;
+	background-color: rgba(133, 133, 133, 0.12);
+	border: 1px solid rgba(133, 133, 133, 0.3);
+}
+
+.autosaveOff:hover {
+	color: #cccccc;
+	background-color: rgba(133, 133, 133, 0.22);
+}
+
+.cloudButton {
+	font-size: 12px;
+	line-height: 1;
+	padding: 2px 6px;
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cloudOnline {
+	color: #9cdcfe;
+	background-color: rgba(156, 220, 254, 0.14);
+	border: 1px solid rgba(156, 220, 254, 0.4);
+}
+
+.cloudOnline:hover {
+	background-color: rgba(156, 220, 254, 0.24);
+	color: #ffffff;
+}
+
+.cloudOffline {
+	color: #858585;
+	background-color: rgba(133, 133, 133, 0.1);
+	border: 1px solid rgba(133, 133, 133, 0.25);
+}
+
+.cloudOffline:hover {
+	color: #cccccc;
+	background-color: rgba(133, 133, 133, 0.2);
+}
+
+.healthBadge {
+	font-size: 10px;
+	color: #c586c0;
+	background-color: rgba(197, 134, 192, 0.12);
+	border: 1px solid rgba(197, 134, 192, 0.3);
+	padding: 2px 6px;
+	border-radius: 3px;
+}
+
+.scanButton {
+	font-size: 10.5px;
+	font-weight: 600;
+	color: #ffffff;
+	background-color: #6d28d9;
+	border: 1px solid #8b5cf6;
+	padding: 2px 8px;
+	border-radius: 3px;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+}
+
+.scanButton:hover:not(:disabled) {
+	background-color: #7c3aed;
+}
+
+.scanButton:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.rightSection {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.topActionBtn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background-color: #2d2d2d;
+	border: 1px solid #3c3c3c;
+	color: #cccccc;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	cursor: pointer;
+	transition: all 0.1s ease;
+}
+
+.topActionBtn:hover {
+	background-color: #007acc;
+	border-color: #007acc;
+	color: #ffffff;
+}
+
+.shortcutsButton {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background-color: #262626;
+	border: 1px solid #3c3c3c;
+	color: #9cdcfe;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	cursor: pointer;
+	transition: all 0.1s ease;
+}
+
+.shortcutsButton:hover {
+	background-color: #094771;
+	border-color: #0e639c;
+	color: #ffffff;
+}
